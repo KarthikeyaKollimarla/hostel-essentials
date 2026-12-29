@@ -1,0 +1,86 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String         @id @default(uuid())
+  fullName     String
+  whatsapp     String         @unique
+  email        String         @unique
+  campus       String
+  hostelRoom   String
+  orders       Order[]
+  cartSessions CartSession[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model CampusLocation {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  city      String
+  state     String
+  isActive  Boolean  @default(true)
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  category    String   // bedding, bath, housekeeping, tech
+  price       Int
+  unit        String
+  inStock     Boolean  @default(true)
+}
+
+model Kit {
+  id          String   @id @default(uuid())
+  name        String
+  price       Int
+  savings     Int
+  categoryTag String
+  description String
+  specs       String[]
+}
+
+enum OrderStatus {
+  PENDING
+  DEPOSIT_PAID
+  PAID_FULL
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentType {
+  FULL
+  DEPOSIT_20
+  SPLIT_ROOMMATE
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id])
+  totalAmount     Int
+  depositAmount   Int?
+  balanceAmount   Int?
+  status          OrderStatus @default(PENDING)
+  paymentType     PaymentType @default(FULL)
+  razorpayOrderId String?
+  items           Json
+  moveInDate      DateTime
+  splitInfo       Json?
+  createdAt       DateTime    @default(now())
+}
+
+model CartSession {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  items      Json
+  updatedAt  DateTime @updatedAt
+}

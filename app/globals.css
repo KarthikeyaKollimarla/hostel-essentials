@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Unbounded:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-unbounded: 'Unbounded', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #0A0A0C;
+    color: #FFFFFF;
+    font-family: var(--font-jakarta), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-unbounded), sans-serif;
+  }
+}
+
+/* Inverted Neo-Brutalist utility classes with rounded corners */
+.neo-card {
+  background-color: #141418;
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 4px 4px 0px #FFFFFF;
+  border-radius: 1.25rem;
+}
+
+.neo-card-sm {
+  background-color: #141418;
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 2px 2px 0px #FFFFFF;
+  border-radius: 0.85rem;
+}
+
+.neo-btn {
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px #FFFFFF;
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 0.85rem;
+  transition: all 0.12s ease-in-out;
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #FFFFFF;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #FFFFFF;
+}
+
+/* Inverted custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+  border-left: 2px solid #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFFFFF;
+  border-radius: 4px;
+}
